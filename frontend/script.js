@@ -9,16 +9,14 @@ function start() {
 function check(event) {
     event.preventDefault();
 
-    const username = document.getElementById("name").value.trim();
-    const password = document.getElementById("password").value.trim();
-
-    if (!username || !password) {
+    const playername = document.getElementById("name").value.trim();
+    
+    if (!playername) {
         alert("Kindly fill in both fields.");
         return;
     }
 
-    const currentuser = { username: username, password: password };
-    console.log(currentuser);
+    localStorage.setItem("playername", playername)
     
     window.location.href = "instruction.html";
 }
